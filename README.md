@@ -73,7 +73,27 @@ The CV-selected Random Forest improves by 5.35 percentage points in held-out acc
 ### Macro F1 comparison
 ![Held-out macro F1 comparison](reports/test_macro_f1.svg)
 
-These figures are rendered from the verified numerical results of the original experiment. For the original Matplotlib outputs (class distribution, spectral histograms, correlation heatmap, feature ablation and confusion matrices), download the [landsat-reports artifact](https://github.com/ankit-sde-aiml/satellite-land-cover-classification/actions/runs/49521445434).
+The two SVG figures above are rendered from the verified numerical results. The following six original PNG outputs were archived directly from the successful [experiment run](https://github.com/ankit-sde-aiml/satellite-land-cover-classification/actions/runs/49521445434), without re-generating or modifying the images.
+
+### Feature ablation (macro F1)
+![Feature ablation](reports/feature_ablation.png)
+
+### Confusion matrices — CV-selected Random Forest
+
+| Central pixel (4 features) | Neighborhood (36 features) |
+|---|---|
+| ![Central confusion matrix](reports/central_forest_confusion.png) | ![Neighborhood confusion matrix](reports/neighborhood_forest_confusion.png) |
+
+### Training class distribution
+![Class distribution](reports/class_distribution.png)
+
+### Central-pixel spectral distributions
+![Spectral histograms](reports/central_band_histograms.png)
+
+### Spectral feature correlations
+![Correlation heatmap](reports/correlation.png)
+
+The original full artifact also contains metrics, predictions and environment details. These plots describe a historical tabular satellite benchmark, not a geographic land-cover map.
 
 ## Limitations
 Neighboring patches may overlap across the provided split; absence of coordinates prevents spatially independent validation and may inflate apparent generalization. This is a small historical single-scene benchmark, not an operational land cover map. Feature ablation compares representations but does not prove causal benefit or transfer to other sensors or regions. Grid-search CV scores may be optimistic; held-out test values must not guide subsequent tuning.

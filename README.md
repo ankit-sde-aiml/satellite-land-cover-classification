@@ -52,7 +52,18 @@ A network connection is needed to retrieve the original UCI archive. No GPU or d
 The workflow is configured to upload a landsat-reports artifact on successful execution. Outputs include summary.json, feature_statistics.csv, class_distribution.png, central_band_histograms.png, correlation.png, benchmark.csv, selected_by_cv.csv, predictions.csv, feature_ablation.csv and PNG, per-champion classification reports and confusion matrices, and environment.txt. Open the repository Actions tab to inspect runs and download artifacts. Synthetic tests are not evidence of real-data accuracy.
 
 ## Results status
-Implementation and experiment protocol are available. Real-data execution and results have not yet been verified. No accuracy or improvement is claimed until the experiment has successfully run.
+Verified CPU experiment completed on December 15, 2026. [GitHub Actions run and downloadable reports](https://github.com/ankit-sde-aiml/satellite-land-cover-classification/actions/runs/49521445434). Results below are from the official held-out test split; the Random Forest was selected by training CV for both representations.
+
+| Model | Central accuracy | Neighborhood accuracy | Central macro F1 | Neighborhood macro F1 |
+|---|---:|---:|---:|---:|
+| Dummy | 23.05% | 23.05% | 0.062441 | 0.062441 |
+| Logistic regression | 82.25% | 83.75% | 0.771388 | 0.798568 |
+| KNN | 84.90% | 90.65% | 0.821612 | 0.893721 |
+| Decision tree | 83.85% | 85.60% | 0.807207 | 0.836581 |
+| Random forest | 85.70% | 91.05% | 0.831311 | 0.895670 |
+| SVM | 85.00% | 90.35% | 0.818400 | 0.886714 |
+
+The CV-selected Random Forest improves by 5.35 percentage points in held-out accuracy and 0.064359 macro F1 with neighborhood features. All five non-dummy models improve in this benchmark. These results do not establish geographically independent generalization or statistical significance. Full metrics, plots, predictions and environment details are in the run artifact (subject to GitHub retention).
 
 ## Limitations
 Neighboring patches may overlap across the provided split; absence of coordinates prevents spatially independent validation and may inflate apparent generalization. This is a small historical single-scene benchmark, not an operational land cover map. Feature ablation compares representations but does not prove causal benefit or transfer to other sensors or regions. Grid-search CV scores may be optimistic; held-out test values must not guide subsequent tuning.

@@ -65,6 +65,16 @@ Verified CPU experiment completed on December 15, 2026. [GitHub Actions run and 
 
 The CV-selected Random Forest improves by 5.35 percentage points in held-out accuracy and 0.064359 macro F1 with neighborhood features. All five non-dummy models improve in this benchmark. These results do not establish geographically independent generalization or statistical significance. Full metrics, plots, predictions and environment details are in the run artifact (subject to GitHub retention).
 
+## Output visualizations
+
+### Model accuracy comparison
+![Held-out accuracy comparison](reports/test_accuracy.svg)
+
+### Macro F1 comparison
+![Held-out macro F1 comparison](reports/test_macro_f1.svg)
+
+These figures are rendered from the verified numerical results of the original experiment. For the original Matplotlib outputs (class distribution, spectral histograms, correlation heatmap, feature ablation and confusion matrices), download the [landsat-reports artifact](https://github.com/ankit-sde-aiml/satellite-land-cover-classification/actions/runs/49521445434).
+
 ## Limitations
 Neighboring patches may overlap across the provided split; absence of coordinates prevents spatially independent validation and may inflate apparent generalization. This is a small historical single-scene benchmark, not an operational land cover map. Feature ablation compares representations but does not prove causal benefit or transfer to other sensors or regions. Grid-search CV scores may be optimistic; held-out test values must not guide subsequent tuning.
 
